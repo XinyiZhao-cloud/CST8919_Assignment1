@@ -1,0 +1,15 @@
+@baseUrl = http://localhost:8000
+
+### Public health check (valid, no authentication required)
+GET {{baseUrl}}/health
+
+### Unauthorized protected access (redirects to Auth0 and writes warning log)
+GET {{baseUrl}}/protected
+
+### Begin a valid interactive Auth0 login in a browser
+GET {{baseUrl}}/login
+
+### Protected access after login
+# Browser session cookies are required. Repeat this request 11+ times from a
+# cookie-aware REST client, or refresh /protected in the signed-in browser.
+GET {{baseUrl}}/protected
