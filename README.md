@@ -6,14 +6,14 @@
 
 This Flask app uses Auth0 SSO, runs on Azure App Service, and emits structured
 security activity logs for login, protected-route access, and unauthorized access.
-Azure Monitor uses a KQL query and scheduled alert to detect a user accessing
+Azure Monitor uses a KQL query and a scheduled alert to detect a user accessing
 `/protected` more than 10 times in 15 minutes.
 
 ## Project links
 
 - **Live Azure application:** [webapp-cst8919-assignment1](https://webapp-cst8919-assignment1-esbnefckgremcth2.westus3-01.azurewebsites.net)
 - **GitHub repository:** [XinyiZhao-cloud/CST8919_Assignment1](https://github.com/XinyiZhao-cloud/CST8919_Assignment1)
-- **YouTube demo:** `TODO: add the Assignment 1 video URL`
+- **YouTube demo:** https://youtu.be/gCVkb2k9YHY 
 
 ## 1. Local setup
 
@@ -33,7 +33,7 @@ Azure Monitor uses a KQL query and scheduled alert to detect a user accessing
 4. Run `python app.py` and open `http://localhost:8000`.
 5. Run tests with `pytest`.
 
-The proxy middleware honors Azure's forwarded HTTPS headers, while local callback
+The proxy middleware honours Azure's forwarded HTTPS headers, while local callback
 URLs remain HTTP automatically.
 
 ## 2. Auth0 and Azure App Service
@@ -143,7 +143,7 @@ that the query crossed the table-row threshold of 0 and returned a value of 1:
 Replace this placeholder after uploading the public or unlisted Assignment 1
 demonstration:
 
-**Demo:** `TODO: https://youtu.be/...`
+**Demo:** https://youtu.be/gCVkb2k9YHY
 
 ## Repository contents
 
@@ -159,3 +159,15 @@ demonstration:
 Use a unique random Flask secret, HTTPS-only cookies in Azure, Auth0 allowlists,
 least-privilege Azure roles, and secret storage in Azure Key Vault for a real
 production deployment. Rotate any secret accidentally exposed in logs or Git.
+
+## Reflection
+
+This assignment helped me understand how authentication and monitoring work together to improve application security. I successfully integrated Auth0 authentication with a Flask application, deployed it to Azure App Service, and generated structured logs for successful logins, protected-route access, and unauthorized attempts.
+
+One of the main challenges was waiting for application logs to appear in Log Analytics. There was also a delay between generating suspicious activity and receiving the Azure Monitor alert email. Testing each component separately helped me confirm that the application logging, diagnostic settings, KQL query, Alert Rule, and Action Group were configured correctly.
+
+The KQL query successfully detected when one authenticated user accessed `/protected` more than ten times within fifteen minutes. Azure Monitor then triggered a Severity 3 alert, and the Action Group delivered an email notification.
+
+In a production environment, I would store secrets in Azure Key Vault, use managed identities, enable multi-factor authentication, and add rate limiting to sensitive endpoints. I would also reduce personally identifiable information in logs, define appropriate retention policies, and create additional detection rules for repeated unauthorized attempts or suspicious activity from the same IP address.
+
+Overall, this assignment gave me practical experience connecting identity, application logging, cloud monitoring, threat detection, and automated alerting in a complete DevSecOps workflow.
